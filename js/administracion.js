@@ -5,7 +5,6 @@ import { auth, db } from "./firebase-config.js?v=spark-direct-firestore-1";
 import { configurarCierreSesion } from "./general.js?v=shared-core-20261106";
 
 const ADMIN_EMAIL = "coalerta@gmail.com";
-const DEFAULT_COMMUNITY_ID = "comunidad_general_1";
 const aviso = document.getElementById("avisoAdministracion");
 const panel = document.getElementById("panelSolicitudes");
 const lista = document.getElementById("listaSolicitudes");
@@ -560,7 +559,7 @@ function createDecisionButton(label, className, request, approve) {
                     estadoSolicitudRol: approve ? "aprobada" : "rechazada"
                 };
                 if (approve && profile.rolSolicitud === "coordinador") {
-                    changes.comunidadId = DEFAULT_COMMUNITY_ID;
+                    changes.comunidadId = `comunidad_${request.id}`;
                 }
                 transaction.update(profileRef, changes);
             });
