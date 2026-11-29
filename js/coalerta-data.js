@@ -5,7 +5,6 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/fi
 import { auth, db } from "./firebase-config.js?v=spark-direct-firestore-1";
 
 (function () {
-    const DEFAULT_COMMUNITY_ID = "comunidad_general_1";
     const activeStates = new Set([
         "Recibido en servidor", "En revisión", "Derivada a Central",
         "Auxilio en camino", "Atendiendo", "Agentes en sitio"
@@ -1812,8 +1811,8 @@ import { auth, db } from "./firebase-config.js?v=spark-direct-firestore-1";
                 communityId = currentCommunityId;
                 return;
             }
-            transaction.update(profileRef, { comunidadId: DEFAULT_COMMUNITY_ID });
-            communityId = DEFAULT_COMMUNITY_ID;
+            communityId = `comunidad_${user.uid}`;
+            transaction.update(profileRef, { comunidadId: communityId });
         });
         profile.comunidadId = communityId;
         state.profile = { ...state.profile, comunidadId: communityId };
