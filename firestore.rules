@@ -116,7 +116,7 @@ service cloud.firestore {
           || previousUnitMustBeReleased);
     }
 
-    function validRoleRequestDecision() {
+    function validRoleRequestDecision(uid) {
       let approvedCoordinator = request.resource.data.rol == 'coordinador'
         && request.resource.data.estadoSolicitudRol == 'aprobada';
       return authorizedAdmin()
@@ -133,7 +133,7 @@ service cloud.firestore {
             : 'vecino'
         )
         && (approvedCoordinator
-          ? request.resource.data.comunidadId == 'comunidad_general_1'
+          ? request.resource.data.comunidadId == 'comunidad_' + uid
           : request.resource.data.get('comunidadId', null)
             == resource.data.get('comunidadId', null));
     }
@@ -144,7 +144,7 @@ service cloud.firestore {
         && resource.data.rol == 'coordinador'
         && (resource.data.get('comunidadId', null) == null
           || resource.data.comunidadId == '')
-        && request.resource.data.comunidadId == 'comunidad_general_1'
+        && request.resource.data.comunidadId == 'comunidad_' + uid
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['comunidadId']);
     }
@@ -2106,7 +2106,7 @@ service cloud.firestore {
       allow create: if validRegistrationProfile(uid);
       allow delete: if validAccountDeletion(uid);
       allow update: if validAdminAccountPromotion(uid)
-        || validRoleRequestDecision()
+        || validRoleRequestDecision(uid)
         || validProfileUpdate(uid)
         || validCommunityLeave(uid, resource.data.get('comunidadId', null))
         || self(uid)
