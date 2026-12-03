@@ -891,10 +891,10 @@ import { auth, db } from "./firebase-config.js?v=spark-direct-firestore-1";
         }
         localStorage.setItem(`coalertaPreferencias:${user.uid}`, JSON.stringify(preferences));
         localStorage.setItem(`coalertaPreferenciasPendientes:${user.uid}`, JSON.stringify(preferences));
-        await setDoc(doc(db, "usuarios", user.uid), { preferencias }, { merge: true });
+        await setDoc(doc(db, "usuarios", user.uid), { preferencias: preferences }, { merge: true });
         localStorage.removeItem(`coalertaPreferenciasPendientes:${user.uid}`);
         if (state.profile && state.uid === user.uid) {
-            state.profile = { ...state.profile, preferencias };
+            state.profile = { ...state.profile, preferencias: preferences };
         }
         dispatch("coalerta:preferencias-cambiadas", preferences);
         return preferences;
