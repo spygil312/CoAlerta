@@ -27,7 +27,7 @@ El proyecto se encuentra desplegado y accesible para el público a través de Gi
 - Privacidad de datos: Las alertas comunitarias están restringidas exclusivamente a los miembros de dicha comunidad.
 
 ### 🔐 Autenticación y Seguridad
-- Inicio de sesión dual (Google Sign-In y Correo/Contraseña) con vinculación automática de cuentas (Account Linking).
+- Inicio de sesión dual (Google Sign-In y Correo/Contraseña) con vinculación automática de cuentas.
 - Acceso rápido para emergencias mediante **Firebase Anonymous Authentication**.
 - Eliminación de cuenta iniciada por el titular, con limpieza y anonimización de referencias mediante reglas de Firestore.
 - Reglas de seguridad quirúrgicas (Firestore Rules) para evitar spam, modificaciones no autorizadas y proteger la privacidad de cada comunidad.
